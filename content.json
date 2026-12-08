@@ -1,0 +1,317 @@
+{
+  "event": {
+    "name": "Nexora",
+    "tagline": "Where robotics meets innovation",
+    "start": "2027-04-09T09:00:00+05:00",
+    "dates": "9 – 11 April 2027",
+    "venue": "Venue to be announced"
+  },
+  "modules": [
+    {
+      "slug": "line-following",
+      "name": "Line Following Robot",
+      "level": "Beginner",
+      "max_team": 4,
+      "description": "Build an autonomous robot that races along a track with curves, gaps and junctions.",
+      "rules": [
+        "Fully autonomous",
+        "Maximum footprint 25 × 25 cm",
+        "Fastest valid lap wins"
+      ]
+    },
+    {
+      "slug": "robo-war",
+      "name": "Robo War",
+      "level": "Advanced",
+      "max_team": 5,
+      "description": "Remote-controlled combat robots fight inside a protected arena.",
+      "rules": [
+        "Weight limit 15 kg",
+        "No fire, liquids or projectiles",
+        "Kill switch required"
+      ]
+    },
+    {
+      "slug": "robo-soccer",
+      "name": "Robo Soccer",
+      "level": "Intermediate",
+      "max_team": 4,
+      "description": "Two robots per side, one ball, five minutes.",
+      "rules": [
+        "Wireless control",
+        "Maximum footprint 30 × 30 cm",
+        "Most goals wins"
+      ]
+    },
+    {
+      "slug": "maze-solver",
+      "name": "Maze Solver",
+      "level": "Intermediate",
+      "max_team": 3,
+      "description": "Your robot explores an unknown maze, then runs the shortest route.",
+      "rules": [
+        "Fully autonomous",
+        "No map may be preloaded",
+        "Best of three runs"
+      ]
+    },
+    {
+      "slug": "obstacle-course",
+      "name": "Autonomous Obstacle Course",
+      "level": "Beginner",
+      "max_team": 4,
+      "description": "Program a robot to navigate gates, barriers and changing routes without remote control.",
+      "rules": [
+        "Robot must navigate autonomously",
+        "Course layout is shared at the event briefing",
+        "Ranking is based on valid completion and time"
+      ]
+    },
+    {
+      "slug": "robotic-arm",
+      "name": "Robotic Arm Pick and Place",
+      "level": "Intermediate",
+      "max_team": 4,
+      "description": "Design a robot arm that identifies, moves and accurately places objects.",
+      "rules": [
+        "Operate only inside the marked work area",
+        "Scoring rewards accurate placements",
+        "Task details are confirmed in the module briefing"
+      ]
+    },
+    {
+      "slug": "autonomous-delivery",
+      "name": "Autonomous Delivery Challenge",
+      "level": "Intermediate",
+      "max_team": 4,
+      "description": "Build a mobile robot that carries a payload between checkpoints on its own.",
+      "rules": [
+        "No remote control during a timed run",
+        "Payload and route are confirmed at the briefing",
+        "Scoring considers valid deliveries and route completion"
+      ]
+    },
+    {
+      "slug": "rescue-robot",
+      "name": "Rescue Robotics",
+      "level": "Advanced",
+      "max_team": 4,
+      "description": "Navigate a simulated response zone and locate marked rescue targets.",
+      "rules": [
+        "Stay within the marked arena",
+        "Target and task details are shared at the briefing",
+        "Scoring rewards accurate task completion"
+      ]
+    },
+    {
+      "slug": "sumo",
+      "name": "Sumo Bot",
+      "level": "Beginner",
+      "max_team": 3,
+      "description": "Push your opponent out of the ring without leaving it yourself.",
+      "rules": [
+        "Maximum 3 kg",
+        "Fully autonomous",
+        "Best of three bouts"
+      ]
+    },
+    {
+      "slug": "drone",
+      "name": "Drone Racing",
+      "level": "Advanced",
+      "max_team": 3,
+      "description": "Pilot a quadcopter through a timed gate course.",
+      "rules": [
+        "Propeller guards required",
+        "Safety check before flight",
+        "Fastest clean run wins"
+      ]
+    },
+    {
+      "slug": "drone-precision",
+      "name": "Drone Precision Landing",
+      "level": "Advanced",
+      "max_team": 3,
+      "description": "Pilot a guarded drone through a short course and land accurately in a target zone.",
+      "rules": [
+        "Propeller guards and inspection are required",
+        "Follow the event flight-zone safety briefing",
+        "Scoring considers safe flight and landing accuracy"
+      ]
+    },
+    {
+      "slug": "innovation",
+      "name": "Innovation Showcase",
+      "level": "Open",
+      "max_team": 5,
+      "description": "Present a robotics or AI prototype that solves a real problem.",
+      "rules": [
+        "Working demo",
+        "8 minute pitch plus questions",
+        "Judged on impact and engineering"
+      ]
+    },
+    {
+      "slug": "swarm-robotics",
+      "name": "Swarm Robotics Challenge",
+      "level": "Advanced",
+      "max_team": 4,
+      "description": "Coordinate multiple small robots or simulated agents to complete a shared mission.",
+      "rules": [
+        "Plan a coordinated strategy before the run",
+        "Keep all robots within the marked arena",
+        "Scoring is based on safe, coordinated task completion"
+      ]
+    },
+    {
+      "slug": "robot-vision-inspection",
+      "name": "Robotic Vision and Inspection",
+      "level": "Intermediate",
+      "max_team": 4,
+      "description": "Use camera-based perception to identify objects and inspect a demonstration production line.",
+      "rules": [
+        "Use the camera and equipment provided or approved in the briefing",
+        "Keep the robot and equipment within the marked work area",
+        "Scoring rewards accurate detection and reliable operation"
+      ]
+    },
+    {
+      "slug": "teleoperation-course",
+      "name": "Teleoperation Obstacle Challenge",
+      "level": "Beginner",
+      "max_team": 4,
+      "description": "Pilot a remotely controlled robot through a marked course and reach a series of checkpoints.",
+      "rules": [
+        "Operate from the designated control zone",
+        "Follow the course and equipment safety briefing",
+        "Scoring rewards checkpoint completion and safe operation"
+      ]
+    }
+  ],
+  "workshops": [
+    {
+      "slug": "arduino",
+      "title": "Arduino for Beginners",
+      "level": "Beginner",
+      "duration": "1 day",
+      "seats": 40,
+      "description": "Sensors, motors and your first program."
+    },
+    {
+      "slug": "ros2",
+      "title": "Introduction to ROS 2",
+      "level": "Intermediate",
+      "duration": "1 day",
+      "seats": 30,
+      "description": "Nodes, topics and simulating a mobile robot."
+    },
+    {
+      "slug": "pcb",
+      "title": "PCB Design",
+      "level": "Beginner",
+      "duration": "Half day",
+      "seats": 30,
+      "description": "From schematic to a board ready for fabrication."
+    },
+    {
+      "slug": "vision",
+      "title": "Computer Vision for Robots",
+      "level": "Intermediate",
+      "duration": "1 day",
+      "seats": 25,
+      "description": "Use a camera and OpenCV to detect and track objects."
+    }
+  ],
+  "schedule": [
+    {
+      "day": "Day 1",
+      "items": [
+        "09:00 Opening ceremony",
+        "10:30 Technical inspection",
+        "12:00 Line Following, Obstacle Course and Sumo heats",
+        "14:00 Robotic Arm and Autonomous Delivery",
+        "15:00 Workshops"
+      ]
+    },
+    {
+      "day": "Day 2",
+      "items": [
+        "09:00 Maze Solver",
+        "11:00 Robo Soccer",
+        "13:00 Rescue Robotics",
+        "14:00 Drone Racing and Precision Landing",
+        "15:00 Swarm Robotics and Robotic Vision",
+        "16:00 Robo War qualifiers"
+      ]
+    },
+    {
+      "day": "Day 3",
+      "items": [
+        "09:00 Innovation Showcase",
+        "10:30 Autonomous Delivery finals",
+        "11:00 Teleoperation Obstacle Challenge",
+        "12:00 Finals",
+        "16:00 Prize distribution"
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "Who can take part?",
+      "School, college and university students."
+    ],
+    [
+      "Can one team enter several modules?",
+      "Yes. Register once for each module."
+    ],
+    [
+      "Can I join a workshop without competing?",
+      "Yes. Workshop seats are open to everyone."
+    ],
+    [
+      "Do we bring our own robot?",
+      "Yes. Bring your robot, batteries and spare parts."
+    ],
+    [
+      "Where will the event take place?",
+      "The venue will be announced by the organizers."
+    ],
+    [
+      "How will each module be judged?",
+      "Each module's final briefing and published rules will explain its scoring and judging criteria."
+    ]
+  ],
+  "eventGuide": [
+    {
+      "title": "Choose a challenge",
+      "description": "Browse the module list by skill level and select a competition that fits your team's interests and experience."
+    },
+    {
+      "title": "Register your team",
+      "description": "Submit one registration for each module you want to enter. Team size limits are shown on every module."
+    },
+    {
+      "title": "Prepare and check in",
+      "description": "Review the final module rules, bring your robot and spares, and follow the event's check-in and safety instructions."
+    }
+  ],
+  "judging": [
+    {
+      "title": "Performance",
+      "description": "Task completion, accuracy, speed or match results, depending on the module."
+    },
+    {
+      "title": "Engineering",
+      "description": "Build quality, reliability and sound technical decisions."
+    },
+    {
+      "title": "Innovation",
+      "description": "Originality, practical value and how well the design fits its purpose."
+    },
+    {
+      "title": "Communication",
+      "description": "For showcase entries, clear demonstrations and thoughtful answers to judges."
+    }
+  ],
+  "awardsNote": "Award categories and prize details will be confirmed by the organizers. The final module briefing is the source of truth for scoring and judging."
+}

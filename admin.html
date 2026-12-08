@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07101d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307101d'/%3E%3Cpath d='M14 48V16h8l20 20V16h8v32h-8L22 28v20z' fill='%2335a6ff'/%3E%3C/svg%3E">
+  <title>Nexora Admin Dashboard</title>
+  <style>
+    :root{color-scheme:dark;--bg:#07101d;--panel:#0d1a2a;--line:#1c3555;--text:#edf5ff;--muted:#93a7c2;--blue:#35a6ff;--red:#ff9292}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#102a49 0,#07101d 38%);color:var(--text);font:15px/1.45 system-ui,Segoe UI,sans-serif}
+    button,input{font:inherit}.shell{max-width:1440px;margin:auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}.brand{color:var(--blue);font-size:12px;font-weight:750;letter-spacing:.18em}h1{margin:2px 0 0;font-size:26px}.subtitle{margin:3px 0 0;color:var(--muted)}
+    .actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+    .button,.export{min-height:40px;border:1px solid var(--line);background:#10243a;color:var(--text);border-radius:8px;padding:8px 13px;text-decoration:none;cursor:pointer}
+    .button:hover,.export:hover,.tab:hover{border-color:var(--blue)}.button:disabled{opacity:.55;cursor:wait}
+    .status{min-height:1.4em;color:var(--muted);font-size:13px}.status.error{color:var(--red)}.status a{color:var(--blue);font-weight:650}
+    .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+    .card{width:100%;text-align:left;background:linear-gradient(145deg,#10243a,var(--panel));border:1px solid var(--line);border-radius:12px;padding:15px;color:var(--text);cursor:pointer}
+    .card:hover,.card[aria-current="true"]{border-color:var(--blue);background:linear-gradient(145deg,#143353,var(--panel))}
+    .card span{display:block;color:var(--muted);font-size:13px}.card strong{display:block;margin-top:3px;font-size:28px}
+    .panel{background:rgba(13,26,42,.96);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px;border-bottom:1px solid var(--line)}
+    .toolbar-left{display:flex;align-items:center;gap:12px;flex:1;min-width:0}.tabs{display:flex;gap:5px;flex-wrap:wrap}
+    .tab{min-height:38px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--muted);padding:7px 10px;cursor:pointer}
+    .tab.active{background:#183452;color:#fff;border-color:#28537b}
+    .search{width:min(300px,38vw);min-height:40px;padding:8px 11px;border:1px solid var(--line);border-radius:7px;background:#081421;color:var(--text)}
+    .search:focus{outline:2px solid #248ddd;outline-offset:1px}
+    .table-wrap{overflow:auto;max-height:62vh}table{width:100%;border-collapse:collapse}
+    th,td{border-bottom:1px solid #162a43;padding:10px 12px;text-align:left;vertical-align:top}
+    td{white-space:pre-wrap;overflow-wrap:anywhere;min-width:90px;max-width:340px}
+    th{position:sticky;top:0;background:#10243a;color:#b8c9df;font-size:12px;text-transform:uppercase;white-space:nowrap;z-index:1}
+    tbody tr:hover{background:#10243a}.empty{color:var(--muted);padding:30px;text-align:center}
+    .table-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border-top:1px solid var(--line)}
+    .pagination{display:flex;gap:7px}.table-info{color:var(--muted);font-size:13px}
+    @media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{align-items:stretch;flex-direction:column}.toolbar-left{flex-direction:column;align-items:stretch}.search{width:100%}}
+    .export[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+    @media(max-width:560px){.shell{padding:16px 12px}header{align-items:flex-start;flex-direction:column}.actions{width:100%;justify-content:space-between}.cards{gap:8px}.card{padding:12px}.card strong{font-size:24px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tab{text-align:left}.table-footer{align-items:flex-start;flex-direction:column}td{max-width:220px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div>
+        <div class="brand">NEXORA</div>
+        <h1>Admin Dashboard</h1>
+        <p class="subtitle">Registration and contact records</p>
+      </div>
+      <div class="actions">
+        <span class="status" id="lastUpdated" aria-live="polite"></span>
+        <button class="button" id="refresh" type="button">Refresh data</button>
+      </div>
+    </header>
+    <div class="cards" id="cards" aria-label="Record totals"></div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div class="panel">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="tabs" id="tabs" role="tablist" aria-label="Record type"></div>
+          <input class="search" id="search" type="search" placeholder="Search current records..." aria-label="Search current records">
+        </div>
+        <a class="export" id="export" href="/admin/teams.csv">Export CSV</a>
+      </div>
+      <div class="table-wrap" id="table" aria-live="polite">
+        <div class="empty">Loading records...</div>
+      </div>
+      <div class="table-footer">
+        <span class="table-info" id="tableInfo"></span>
+        <div class="pagination">
+          <button class="button" id="previous" type="button" disabled>Previous</button>
+          <button class="button" id="next" type="button" disabled>Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const sections = [
+      ['teams', 'Team registrations'],
+      ['workshop_signups', 'Workshop seats'],
+      ['ambassadors', 'Ambassadors'],
+      ['messages', 'Messages']
+    ];
+    const pageSize = 50;
+    let active = 'teams';
+    let offset = 0;
+    let total = 0;
+    let requestId = 0;
+    let searchTimer;
+
+    async function fetchJson(url) {
+      const response = await fetch(url, {headers: {Accept: 'application/json'}, cache: 'no-store'});
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
+      return data;
+    }
+
+    function setStatus(message, isError = false) {
+      const status = document.querySelector('#status');
+      status.textContent = message;
+      status.className = 'status' + (isError ? ' error' : '');
+    }
+
+    function renderCards(counts) {
+      document.querySelector('#cards').replaceChildren(...sections.map(([key, label]) => {
+        const card = document.createElement('button');
+        card.className = 'card';
+        card.type = 'button';
+        card.setAttribute('aria-current', String(key === active));
+        const name = document.createElement('span');
+        name.textContent = label;
+        const count = document.createElement('strong');
+        count.textContent = String(counts[key] ?? 0);
+        card.append(name, count);
+        card.addEventListener('click', () => selectSection(key));
+        return card;
+      }));
+    }
+
+    function renderTabs() {
+      document.querySelector('#tabs').replaceChildren(...sections.map(([key, label]) => {
+        const tab = document.createElement('button');
+        tab.className = 'tab' + (key === active ? ' active' : '');
+        tab.type = 'button';
+        tab.textContent = label;
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-selected', String(key === active));
+        tab.addEventListener('click', () => selectSection(key));
+        return tab;
+      }));
+    }
+
+    async function loadStats() {
+      const counts = await fetchJson('/admin/stats.json');
+      if (sections.some(([key]) => !Number.isInteger(counts[key]))) throw new Error('Record totals are incomplete');
+      renderCards(counts);
+      return true;
+    }
+
+    async function loadTable() {
+      const currentRequest = ++requestId;
+      const query = document.querySelector('#search').value.trim();
+      const params = new URLSearchParams({limit: String(pageSize), offset: String(offset), search: query});
+      document.querySelector('#table').setAttribute('aria-busy', 'true');
+      document.querySelector('#tableInfo').textContent = 'Loading records...';
+      try {
+        const data = await fetchJson(`/admin/${active}.json?${params}`);
+        if (currentRequest !== requestId) return false;
+        if (!Array.isArray(data.columns) || !Array.isArray(data.rows) || !Number.isInteger(data.total)) {
+          throw new Error('The server returned an invalid records response');
+        }
+        total = data.total;
+        renderTable(data);
+        document.querySelector('#export').href = `/admin/${active}.csv?search=${encodeURIComponent(query)}`;
+        document.querySelector('#table').setAttribute('aria-busy', 'false');
+        document.querySelector('#status').textContent = '';
+        return true;
+      } catch (error) {
+        if (currentRequest !== requestId) return false;
+        document.querySelector('#table').setAttribute('aria-busy', 'false');
+        const message = document.createElement('div');
+        message.className = 'empty';
+        message.textContent = `${error.message}. Use Refresh data to retry.`;
+        document.querySelector('#table').replaceChildren(message);
+        document.querySelector('#tableInfo').textContent = '';
+        document.querySelector('#status').textContent = 'Records could not be loaded.';
+        document.querySelector('#status').className = 'status error';
+        return false;
+      }
+    }
+
+    function renderTable(data) {
+      const table = document.createElement('table');
+      const thead = document.createElement('thead');
+      const headerRow = document.createElement('tr');
+      data.columns.forEach(column => {
+        const th = document.createElement('th');
+        th.scope = 'col';
+        th.textContent = column.replace(/_/g, ' ');
+        headerRow.append(th);
+      });
+      thead.append(headerRow);
+      const tbody = document.createElement('tbody');
+      if (!data.rows.length) {
+        const row = document.createElement('tr');
+        const cell = document.createElement('td');
+        cell.className = 'empty';
+        cell.colSpan = Math.max(data.columns.length, 1);
+        cell.textContent = document.querySelector('#search').value.trim() ? 'No matching records.' : 'No records yet.';
+        row.append(cell);
+        tbody.append(row);
+      } else {
+        data.rows.forEach(values => {
+          const row = document.createElement('tr');
+          values.forEach(value => {
+            const cell = document.createElement('td');
+            cell.textContent = value == null ? '' : String(value);
+            row.append(cell);
+          });
+          tbody.append(row);
+        });
+      }
+      table.append(thead, tbody);
+      document.querySelector('#table').replaceChildren(table);
+      const from = total ? offset + 1 : 0;
+      const to = Math.min(offset + data.rows.length, total);
+      document.querySelector('#tableInfo').textContent = `Showing ${from}-${to} of ${total} records`;
+      document.querySelector('#previous').disabled = offset === 0;
+      document.querySelector('#next').disabled = offset + data.rows.length >= total;
+    }
+
+    async function selectSection(key) {
+      if (key === active) return;
+      active = key;
+      offset = 0;
+      clearTimeout(searchTimer);
+      document.querySelector('#search').value = '';
+      renderTabs();
+      document.querySelectorAll('.card').forEach((card, index) => {
+        card.setAttribute('aria-current', String(sections[index][0] === active));
+      });
+      await loadTable();
+    }
+
+    async function refresh() {
+      const button = document.querySelector('#refresh');
+      button.disabled = true;
+      button.textContent = 'Refreshing...';
+      setStatus('Refreshing records...');
+      try {
+        const [statsError, tableOk] = await Promise.all([
+          loadStats().then(() => null, error => error),
+          loadTable()
+        ]);
+        if (statsError) {
+          setStatus(`Totals unavailable: ${statsError.message}`, true);
+        } else if (tableOk) {
+          const updated = new Date();
+          document.querySelector('#lastUpdated').textContent = `Updated ${updated.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})}`;
+          setStatus('Data is up to date.');
+        }
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Refresh data';
+      }
+    }
+
+    function showLocalFileNotice() {
+      const status = document.querySelector('#status');
+      const link = document.createElement('a');
+      link.href = 'http://localhost:8080/admin';
+      link.textContent = 'http://localhost:8080/admin';
+      status.className = 'status';
+      status.replaceChildren(
+        document.createTextNode('Open the dashboard at '),
+        link,
+        document.createTextNode('. Sign in with the admin password.')
+      );
+      const notice = document.createElement('div');
+      notice.className = 'empty';
+      notice.textContent = 'Saved records are available through the authenticated localhost dashboard.';
+      document.querySelector('#table').replaceChildren(notice);
+      document.querySelector('#table').setAttribute('aria-busy', 'false');
+      document.querySelector('#refresh').disabled = true;
+      document.querySelector('#search').disabled = true;
+      document.querySelector('#export').removeAttribute('href');
+      document.querySelector('#export').setAttribute('aria-disabled', 'true');
+      document.querySelector('#tableInfo').textContent = '';
+    }
+
+    document.querySelector('#search').addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      offset = 0;
+      searchTimer = setTimeout(loadTable, 250);
+    });
+    document.querySelector('#refresh').addEventListener('click', () => {
+      refresh().catch(error => setStatus(`Refresh failed: ${error.message}`, true));
+    });
+    document.querySelector('#previous').addEventListener('click', () => {
+      offset = Math.max(0, offset - pageSize);
+      loadTable();
+    });
+    document.querySelector('#next').addEventListener('click', () => {
+      if (offset + pageSize < total) {
+        offset += pageSize;
+        loadTable();
+      }
+    });
+
+    if (location.protocol === 'file:') {
+      showLocalFileNotice();
+    } else {
+      renderTabs();
+      refresh().catch(error => setStatus(`Dashboard could not start: ${error.message}`, true));
+    }
+  </script>
+</body>
+</html>
