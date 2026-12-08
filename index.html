@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050b14"><meta name="description" content="Take part in Nexora, a robotics and engineering festival featuring robot competitions, hands-on workshops, team showcases and student innovation.">
+<title>Nexora | Robotics, Engineering &amp; Innovation Festival</title><link rel="icon" href="mark.jpg"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="#home"><img src="mark.jpg" alt="Nexora"></a>
+<button class="menu-toggle" type="button" aria-controls="mainNav" aria-expanded="false" hidden><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-label">Menu</span></button>
+<nav id="mainNav" aria-label="Main navigation"><a href="#home">Home</a><a href="#modules">Modules</a><a href="#workshops">Workshops</a><a href="#guide">How to join</a><a href="#judging">Judging</a><a href="#about">About</a><a href="#schedule">Schedule</a><a href="#faq">FAQ</a><a href="#ambassador">Ambassador</a><a href="#contact">Contact</a><a class="btn" href="#register">Register</a></nav></header>
+<main>
+<section id="home" class="hero"><div class="hero-art"><span class="hero-spark spark-one" aria-hidden="true"></span><span class="hero-spark spark-two" aria-hidden="true"></span><img src="logo.jpg" alt="Nexora robotics and engineering event logo" width="1100" height="700" fetchpriority="high" decoding="async"></div><div class="hero-copy"><p class="eyebrow">ROBOTICS · ENGINEERING · INNOVATION</p><h1 id="tagline">Loading Nexora...</h1><p id="when"></p>
+<div id="countdown" aria-label="Countdown to the event"><span class="loading">Loading event details...</span></div><p><a class="btn" href="#register">Register a team</a> <a class="btn ghost" href="#modules">Explore modules</a></p>
+<div class="hero-stats" aria-label="Event at a glance"><div><strong id="moduleCount">--</strong><span>competition modules</span></div><div><strong id="workshopCount">--</strong><span>hands-on workshops</span></div><div><strong id="eventDays">--</strong><span>program days</span></div></div>
+<p id="siteStatus" class="site-status" role="status" aria-live="polite"></p></div></section>
+<section id="modules"><h2>Robotics Modules</h2><p class="section-lead">Choose a challenge that matches your team's interests and experience. Starter rules are shown on each card; the final module briefing takes precedence.</p>
+<div class="module-tools"><label class="module-search">Search challenges<input id="moduleSearch" type="search" placeholder="Try drone, rescue, or arm..." autocomplete="off"></label><label class="module-level">Skill level<select id="moduleLevel"><option value="">All levels</option></select></label></div>
+<p id="moduleResultCount" class="result-count" role="status" aria-live="polite"></p><div class="grid" id="moduleList"><p class="loading">Loading modules...</p></div><p id="moduleEmpty" class="empty-state" hidden>No modules match those filters. Try another search or level.</p></section>
+<section id="about"><h2>About Nexora</h2>
+<p>Nexora is a robotics and engineering event where students design, build and compete. Teams test their machines against each other, learn in hands-on workshops and show new ideas to judges.</p>
+<div class="grid"><article><h3>Compete</h3><p>Robotics modules for beginners through to advanced builders.</p></article><article><h3>Learn</h3><p>Practical workshops on electronics, software and vision.</p></article><article><h3>Connect</h3><p>Meet other builders and share what you have made.</p></article></div></section>
+<section id="guide"><h2>How to take part</h2><p class="section-lead">A simple route from choosing a challenge to getting competition-ready.</p><div class="grid" id="guideList"><p class="loading">Loading participant guide...</p></div></section>
+<section id="judging"><h2>Judging and awards</h2><p class="section-lead">Scoring depends on the challenge. These are common areas judges may consider; each module's final briefing sets the official criteria.</p><div class="grid" id="judgingList"><p class="loading">Loading judging details...</p></div><p id="awardsNote" class="info-note"></p></section>
+<section id="workshops"><h2>Workshops</h2><div class="grid" id="workshopList"><p class="loading">Loading workshops...</p></div>
+<form data-kind="workshop"><h3>Reserve a seat</h3><label>Workshop<select name="workshop" required></select></label><label>Your name<input name="name" required></label><label>Email<input type="email" name="email" required></label><button class="btn">Reserve seat</button><p class="status" role="status"></p></form></section>
+<section id="schedule"><h2>Event Schedule</h2><p class="section-lead">This is a draft program. Organizers will confirm final timings and venue details before the event.</p><div class="grid" id="scheduleList"><p class="loading">Loading schedule...</p></div></section>
+<section id="register"><h2>Team Registration</h2>
+<form data-kind="register"><label>Team name<input name="team" required></label><label>Module<select name="module" required></select></label><label>Team size<input type="number" name="size" min="1" max="5" value="1" required></label><label>Team leader<input name="leader" required></label><label>Email<input type="email" name="email" required></label><label>Phone<input type="tel" name="phone" required></label><label>School / university<input name="institute" required></label><button class="btn">Register team</button><p class="status" role="status"></p></form></section>
+<section id="ambassador"><h2>Campus Ambassador</h2>
+<form data-kind="ambassador"><label>Name<input name="name" required></label><label>Email<input type="email" name="email" required></label><label>Phone<input type="tel" name="phone" required></label><label>School / university<input name="institute" required></label><label>Why you? (optional)<textarea name="reason" maxlength="1000"></textarea></label><button class="btn">Apply</button><p class="status" role="status"></p></form></section>
+<section id="faq"><h2>FAQ</h2><div id="faqList"><p class="loading">Loading FAQs...</p></div></section>
+<section id="contact"><h2>Contact Us</h2>
+<form data-kind="contact"><label>Name<input name="name" required></label><label>Email<input type="email" name="email" required></label><label>Message<textarea name="message" required maxlength="2000"></textarea></label><button class="btn">Send message</button><p class="status" role="status"></p></form></section>
+</main>
+<footer>© Nexora</footer>
+<noscript><p class="site-status err">Please enable JavaScript to load event details and submit forms.</p></noscript>
+<script src="app.js"></script>
+</body></html>
